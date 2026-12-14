@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F3EEE2">
+<title>某规划学生 · 作品合集</title>
+<meta name="description" content="某规划学生的作品合集：北港岛游客指南、开封老城区 3D 实景模型、3D 场景与模型创作。">
+<meta property="og:title" content="某规划学生 · 作品合集">
+<meta property="og:description" content="北港岛游客指南、开封老城区 3D 实景模型、3D 场景与模型创作。">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --paper:#F3EEE2; --paper-2:#EBE3D3; --paper-3:#DED3BF;
+  --ink:#1B1A17; --ink-soft:#34312B; --muted:#6F685A;
+  --line:rgba(27,26,23,.16); --line-soft:rgba(27,26,23,.09);
+  --accent:#9E3B2C; --accent-2:#B26B2A;
+  --font-sans:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-serif:"Songti SC","STSong","SimSun","Noto Serif SC",Georgia,"Times New Roman",serif;
+  --font-mono:ui-monospace,"SFMono-Regular","Cascadia Mono","JetBrains Mono",Consolas,monospace;
+  --gut:clamp(20px,4.4vw,64px);
+  --ease:cubic-bezier(.22,.61,.24,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:16.5px;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--font-sans);line-height:1.7;letter-spacing:.005em;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--accent);color:var(--paper)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.wrap{width:100%;max-width:1280px;margin-inline:auto;padding-inline:var(--gut)}
+
+.skip{position:fixed;left:16px;top:-60px;z-index:200;background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:2px;font-size:.8rem;transition:top .2s}
+.skip:focus{top:12px}
+
+/* header */
+.site-head{
+  position:fixed;inset:0 0 auto 0;z-index:80;height:68px;display:flex;align-items:center;
+  background:rgba(243,238,226,.86);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);
+  border-bottom:1px solid transparent;transition:border-color .3s,background .3s;
+}
+.site-head.is-scrolled{border-bottom-color:var(--line);background:rgba(242,239,231,.94)}
+.head-inner{display:flex;align-items:center;gap:24px;width:100%}
+.brand{display:flex;align-items:baseline;gap:10px;margin-right:auto}
+.brand-name{font-family:var(--font-serif);font-size:1.18rem;font-weight:700;letter-spacing:.08em}
+.brand-sub{font-family:var(--font-mono);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.nav{display:flex;gap:24px}
+.nav a{font-size:.82rem;letter-spacing:.06em;color:var(--ink-soft);position:relative;padding-block:4px}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.nav a:hover::after{transform:scaleX(1);transform-origin:left}
+
+/* hero */
+.hero{padding:calc(68px + clamp(48px,9vw,110px)) 0 clamp(36px,6vw,72px)}
+.eyebrow{display:flex;align-items:center;gap:14px;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 22px}
+.eyebrow .rule{width:44px;height:1px;background:var(--ink);opacity:.5}
+.hero h1{font-family:var(--font-serif);font-size:clamp(2.1rem,5.6vw,4rem);line-height:1.16;font-weight:700;letter-spacing:.02em;margin:0 0 22px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.lede{font-size:1.02rem;color:var(--ink-soft);max-width:44em;margin:0 0 30px}
+.stats{display:flex;flex-wrap:wrap;gap:18px 0;border-top:1px solid var(--line);padding-top:20px;max-width:560px}
+.stat{flex:1 1 130px;min-width:0;padding-right:20px}
+.stat b{display:block;font-family:var(--font-serif);font-size:1.9rem;line-height:1.1;font-weight:700;overflow-wrap:anywhere}
+.stat span{font-size:.72rem;letter-spacing:.1em;color:var(--muted)}
+
+/* section */
+section[id]{scroll-margin-top:86px}
+.sec-head{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:clamp(24px,4vw,40px)}
+.sec-no{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.2em;color:var(--accent)}
+.sec-title{font-family:var(--font-serif);font-size:clamp(1.4rem,2.6vw,2rem);font-weight:700;margin:0}
+.sec-en{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-left:auto}
+
+/* filter */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(22px,3.4vw,34px)}
+.filters button{
+  font:inherit;font-size:.78rem;letter-spacing:.06em;color:var(--ink-soft);
+  background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 16px;cursor:pointer;
+  transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease);
+}
+.filters button:hover{border-color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.filters .count{font-family:var(--font-mono);font-size:.66rem;opacity:.6;margin-left:6px}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(20px,2.6vw,30px)}
+.card{
+  position:relative;display:flex;flex-direction:column;
+  background:var(--paper-2);border:1px solid var(--line-soft);border-radius:4px;overflow:hidden;
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .3s;
+}
+.card:hover,.card:focus-visible{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(27,26,23,.45);border-color:var(--line)}
+.card[hidden]{display:none}
+.card--wide{grid-column:span 2}
+@media (max-width:820px){.card--wide{grid-column:span 1}}
+.thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--paper-3)}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.card:hover .thumb img{transform:scale(1.04)}
+.thumb--art{display:flex;align-items:center;justify-content:center;background:
+  radial-gradient(120% 90% at 20% 10%,#3a4a5c 0%,#1d2530 55%,#12171e 100%)}
+.thumb--art svg{width:64%;height:auto;opacity:.92}
+.thumb .badge{
+  position:absolute;left:12px;top:12px;z-index:2;
+  font-family:var(--font-mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
+  background:rgba(243,238,226,.92);color:var(--ink);padding:4px 10px;border-radius:2px;
+}
+.body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.meta{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.card h3{font-family:var(--font-serif);font-size:1.22rem;font-weight:700;margin:0 0 10px;letter-spacing:.02em}
+.card p{font-size:.88rem;color:var(--ink-soft);margin:0 0 16px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tags span{font-size:.68rem;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);border-radius:2px;padding:2px 8px}
+.go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-size:.82rem;letter-spacing:.08em;color:var(--accent);font-weight:600}
+.go .arrow{transition:transform .35s var(--ease)}
+.card:hover .go .arrow{transform:translate(3px,-3px)}
+
+/* about */
+.about{padding:clamp(48px,7vw,90px) 0}
+.about-grid{display:grid;grid-template-columns:1fr;gap:26px;max-width:760px}
+.about-grid p{margin:0;color:var(--ink-soft)}
+.about-grid p + p{margin-top:0}
+.hl{color:var(--ink);font-weight:600}
+
+/* contact */
+.contact{padding:0 0 clamp(48px,7vw,90px)}
+.contact-box{border-top:1px solid var(--line);padding-top:26px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.contact-box p{margin:0;font-size:.88rem;color:var(--muted)}
+
+/* footer */
+.site-foot{border-top:1px solid var(--line);padding:26px 0 44px;font-size:.76rem;color:var(--muted)}
+.foot-inner{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.site-foot a{color:var(--ink-soft);border-bottom:1px solid var(--line);transition:border-color .25s}
+.site-foot a:hover{border-color:var(--ink)}
+
+@media (max-width:640px){
+  .nav{display:none}
+  .hero h1{letter-spacing:.01em}
+  .stat{flex:1 1 100%;padding-right:0}
+  .stat b{font-size:1.5rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body id="top">
+
+<a class="skip" href="#works">跳到作品列表</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top" aria-label="某规划学生 作品合集 首页">
+      <span class="brand-name">某规划学生</span>
+      <span class="brand-sub">Works · 作品合集</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#works">作品</a>
+      <a href="#about">关于</a>
+      <a href="#contact">联系</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow"><span class="rule"></span>作品合集 · 2024—2026</p>
+      <h1>把做过的<em>东西</em>，<br>放在一起。</h1>
+      <p class="lede">这里收的是这段时间做出来的几个在线作品：一个海岛的游客指南、一座老城的 3D 实景模型，以及几个 3D 场景与模型创作。点开任意一张卡片即可进入对应作品。</p>
+      <div class="stats">
+        <div class="stat"><b>4</b><span>个作品</span></div>
+        <div class="stat"><b>2</b><span>类形态</span></div>
+        <div class="stat"><b>持续更新</b><span>不设终点</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">01</span>
+        <h2 class="sec-title">作品索引</h2>
+        <span class="sec-en">Index of works</span>
+      </div>
+
+      <div class="filters" role="group" aria-label="按类型筛选">
+        <button type="button" data-filter="all" aria-pressed="true">全部<span class="count">4</span></button>
+        <button type="button" data-filter="web" aria-pressed="false">网页<span class="count">1</span></button>
+        <button type="button" data-filter="3d" aria-pressed="false">3D<span class="count">3</span></button>
+      </div>
+
+      <div class="grid" id="grid">
+
+        <a class="card card--wide" href="https://workbuddy.link/p/NRSbCQZDtTKHkHv84w6jbz?ext2=copy_link" target="_blank" rel="noopener noreferrer" data-cat="web">
+          <div class="thumb">
+            <span class="badge">网页</span>
+            <img src="assets/cover-beigang.jpg" alt="北港岛游客指南首页截图" loading="lazy">
+          </div>
+          <div class="body">
+            <div class="meta">游客指南 · 网页</div>
+            <h3>北港岛 · 海岛渔村生态赶海</h3>
+            <p>面向游客的海岛导览：打卡照片、吃住游攻略、生态图鉴，以及赶海与非遗。</p>
+            <div class="tags"><span>文旅</span><span>导览</span><span>生态</span></div>
+            <span class="go">打开指南 <span class="arrow" aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+
+        <a class="card" href="https://workbuddy.link/p/2XDLJLfFob7RGgGg0lwLvA?ext2=copy_link" target="_blank" rel="noopener noreferrer" data-cat="3d">
+          <div class="thumb">
+            <span class="badge">3D 实景</span>
+            <img src="assets/cover-kaifeng.jpg" alt="开封老城区 3D 实景模型界面截图" loading="lazy">
+          </div>
+          <div class="body">
+            <div class="meta">三维场景 · 网页端</div>
+            <h3>开封老城区 · 3D 实景模型</h3>
+            <p>在浏览器里可旋转、可缩放的老城区三维场景，带图层与信息面板。</p>
+            <div class="tags"><span>3D</span><span>城市</span><span>实景</span></div>
+            <span class="go">打开模型 <span class="arrow" aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+
+        <a class="card" href="https://3d.explorerglobal.cn/model/0xeo9pml" target="_blank" rel="noopener noreferrer" data-cat="3d">
+          <div class="thumb">
+            <span class="badge">3D 模型</span>
+            <img src="assets/cover-explorer.jpg" alt="高斯泼溅三维模型在线预览截图" loading="lazy">
+          </div>
+          <div class="body">
+            <div class="meta">3DGS · 在线模型</div>
+            <h3>三维重建模型 · 在线浏览</h3>
+            <p>托管在知天下 AI 的高斯泼溅模型，可在线旋转查看细节。</p>
+            <div class="tags"><span>3DGS</span><span>重建</span><span>模型</span></div>
+            <span class="go">查看模型 <span class="arrow" aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+
+        <a class="card" href="https://3d.hunyuan.tencent.com/sceneTo3D?creationsId=a1eb2b59-0b03-4f5f-9fad-b046a17f41f6&tab=scene" target="_blank" rel="noopener noreferrer" data-cat="3d">
+          <div class="thumb thumb--art">
+            <span class="badge">3D 场景</span>
+            <svg viewBox="0 0 320 200" fill="none" stroke="#E8E2D4" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">
+              <path d="M160 30 L270 85 L160 140 L50 85 Z"/>
+              <path d="M50 85 L50 120 L160 175 L270 120 L270 85"/>
+              <path d="M160 140 L160 175"/>
+              <path d="M105 58 L215 113" opacity=".45"/>
+              <path d="M215 58 L105 113" opacity=".45"/>
+              <circle cx="160" cy="85" r="5" fill="#B26B2A" stroke="none"/>
+            </svg>
+          </div>
+          <div class="body">
+            <div class="meta">混元 3D · 场景生成</div>
+            <h3>场景转 3D 创作</h3>
+            <p>在腾讯混元 3D 创作平台生成的场景模型，需登录账号后查看。</p>
+            <div class="tags"><span>AI 生成</span><span>场景</span><span>3D</span></div>
+            <span class="go">前往查看 <span class="arrow" aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">02</span>
+        <h2 class="sec-title">关于</h2>
+        <span class="sec-en">About</span>
+      </div>
+      <div class="about-grid">
+        <p>一个<span class="hl">在读规划专业</span>的学生。专业课要学的东西很杂——制图、表现、读案例、做方案，更想先把基本功打扎实，再谈自己的想法。</p>
+        <p>这个页面是一个<span class="hl">作品合集入口</span>：把散落在不同平台上的在线作品收在一处，方便直接打开。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <p>作品会持续更新。想聊作品、聊方案，随时找我。</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span>© 2026 某规划学生 · 作品合集</span>
+    <span><a href="#top">回到顶部 ↑</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var head=document.querySelector('.site-head');
+  function onScroll(){ head.classList.toggle('is-scrolled', window.scrollY>8); }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  var btns=Array.prototype.slice.call(document.querySelectorAll('.filters button'));
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#grid .card'));
+  btns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var f=btn.getAttribute('data-filter');
+      btns.forEach(function(b){ b.setAttribute('aria-pressed', b===btn ? 'true':'false'); });
+      cards.forEach(function(c){
+        var cat=c.getAttribute('data-cat');
+        c.hidden = !(f==='all' || cat===f);
+      });
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
